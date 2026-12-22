@@ -43,6 +43,7 @@ Always run with `npm run dev`; opening `index.html` directly will not work.
 | `css/main.css` | Custom styles |
 | `js/api-client.js` | Login, signup, courses, dashboard, mock test, appointment (server calls) |
 | `js/firebase-auth.js` | Google sign-in |
+| `js/ui-behaviour.js` | Slider pause, appointment button, mobile menu closing |
 
 Note: `js/api-client.js` replaces some functions from `js/page/` (for example `navigateTo`, `openAuthModal`).
 If an edit in `js/page/` has no effect, check `js/api-client.js`.

@@ -103,7 +103,7 @@ html, body {
 .cf-card {
   position: absolute;
   width: min(calc(100% - 16px), 440px);
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, box-shadow 0.5s ease, filter 0.5s ease;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
   transform-style: preserve-3d;
   will-change: transform, opacity;
   user-select: none;
@@ -131,4 +131,94 @@ html, body {
   visibility: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
+}
+/* Appointment: only the centred card until the form is opened */
+#apply:not(.appt-open) > div { max-width: 30rem; }
+#apply:not(.appt-open) > div > div > div:first-child { grid-column: 1 / -1; }
+#apply:not(.appt-open) > div > div > div:last-child { display: none; }
+#apply.appt-open #appointment-open-btn { display: none; }
+
+/* Footer contact links: grow like a button on hover or touch */
+footer a[href^="tel:"],
+footer a[href^="mailto:"],
+footer a[href*="facebook.com"],
+footer a[href*="instagram.com"] {
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 10px;
+  margin-left: -10px;
+  border-radius: 12px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+footer a[href^="tel:"]:hover,
+footer a[href^="mailto:"]:hover,
+footer a[href*="facebook.com"]:hover,
+footer a[href*="instagram.com"]:hover,
+footer a[href^="tel:"]:active,
+footer a[href^="mailto:"]:active,
+footer a[href*="facebook.com"]:active,
+footer a[href*="instagram.com"]:active {
+  transform: scale(1.05);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+/* Footer Pages and Quick Actions: same button-like effect */
+footer ul button {
+  padding: 4px 10px;
+  margin-left: -10px;
+  border-radius: 12px;
+  text-align: left;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+footer ul button:hover,
+footer ul button:active {
+  transform: scale(1.05);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+/* Header buttons grow a little on hover or touch */
+header .nav-pill,
+header .lang-toggle,
+#nav-dashboard-btn,
+#nav-auth-btn {
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+header .nav-pill:hover,
+header .nav-pill:active,
+header .lang-toggle:hover,
+#nav-dashboard-btn:hover,
+#nav-dashboard-btn:active,
+#nav-auth-btn:hover,
+#nav-auth-btn:active {
+  transform: scale(1.07);
+}
+
+/* Show Student Dashboard only after login */
+#nav-dashboard-btn:not(.bg-azure-50),
+body:not(:has(#nav-dashboard-btn.bg-azure-50)) #mobile-menu-drawer [data-i18n="nav_dashboard"] {
+  display: none;
+}
+/* Header: more space between buttons, and a soft shadow on hover */
+header nav { gap: 0.5rem; }
+@media (min-width: 1280px) {
+  header nav { gap: 0.9rem; }
+  #nav-dashboard-btn { margin-left: 0.25rem; margin-right: 0.5rem; }
+}
+header nav .nav-pill:hover,
+header nav .nav-pill:active {
+  transform: scale(1.1);
+  background-color: #EEF6FF;
+  box-shadow: 0 8px 18px -8px rgba(11, 71, 130, 0.35);
+}
+/* Header: bigger logo, bolder text */
+header button > span:first-child:has(svg) { width: 3.30rem; height: 3.30rem; }  /* logo box */
+header button > span.leading-none > span:first-child { font-size: 1.55rem; }    /* EduMigration */
+header button > span.leading-none > span:last-child { font-size: 0.62rem; font-weight: 800; color: #334155; }  /* IELTS • FLY • SETTLE */
+header nav .nav-pill { font-weight: 700; color: #334155; }                      /* Home, IELTS, Visa */
+header nav .nav-pill.is-active,
+header nav .nav-pill:hover { color: #0A70D6; }
+
+/* Smaller on phones so the header still fits */
+@media (max-width: 639px) {
+  header button > span:first-child:has(svg) { width: 2.6rem; height: 2.6rem; }
+  header button > span.leading-none > span:first-child { font-size: 1.1rem; }
+  header button > span.leading-none > span:last-child { font-size: 0.52rem; }
 }

@@ -12,8 +12,8 @@
       document.getElementById('cf-prev')?.addEventListener('click', () => { visaIdx = (visaIdx - 1 + EDU_DATA.visaSuccessList.length) % EDU_DATA.visaSuccessList.length; renderVisa(); });
       document.getElementById('cf-next')?.addEventListener('click', () => { visaIdx = (visaIdx + 1) % EDU_DATA.visaSuccessList.length; renderVisa(); });
 
-      ieltsTimer = setInterval(() => { ieltsIdx = (ieltsIdx + 1) % EDU_DATA.ieltsSuccessList.length; renderIelts(); }, 3000);
-      visaTimer = setInterval(() => { visaIdx = (visaIdx + 1) % EDU_DATA.visaSuccessList.length; renderVisa(); }, 3000);
+      ieltsTimer = setInterval(() => { if (isSliderInUse('ielts-stage')) return; ieltsIdx = (ieltsIdx + 1) % EDU_DATA.ieltsSuccessList.length; renderIelts(); }, 3000);
+      visaTimer = setInterval(() => { if (isSliderInUse('visa-stage')) return; visaIdx = (visaIdx + 1) % EDU_DATA.visaSuccessList.length; renderVisa(); }, 3000);
 
       window.closeIeltsDropdown = function () {
         const grp = document.getElementById('ielts-nav-group');
